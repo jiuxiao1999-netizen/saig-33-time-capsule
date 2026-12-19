@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light;
+  --paper:#FAF7F2; --panel:#fffdf9; --ink:#1E1B18; --muted:#70655b;
+  --line:#ded4c7; --accent:#C4573A; --strong:#a23e24; --gold:#B8863B;
+  --tint:#f9ece3; --shadow:#53311613; --button:#ad4328; --on:#fffaf4;
+  --sky:#738d9a; --haze:#feb487; --glow:#ffde98; --far:#d88365;
+  --mid:#915053; --sea:#c87552; --near:#273840;
+  --serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+:root[data-mode=dark] {
+  color-scheme:dark;
+  --paper:#111216; --panel:#1b1c22; --ink:#F2EDE4; --muted:#c0b7ab;
+  --line:#403e40; --accent:#E2A857; --strong:#f4c07b; --gold:#e2a857;
+  --tint:#352a22; --shadow:#0003; --button:#E2A857; --on:#211910;
+  --sky:#101637; --haze:#505987; --glow:#db9a74; --far:#66618b;
+  --mid:#383e62; --sea:#232846; --near:#11172d;
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>专属卡片 · Mark 印时间胶囊</title>
+  <link rel="icon" href="data:,">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/capsule.js"></script>
+</head>
+<body>
+<header></header>
+<main>
+  <section id="card">正在查验邮戳…</section>
+  <dialog id="permission"><form id="publish" class="stack">
+    <h2>公开这封信？</h2><p>所有访客都能看到标题、正文、落款、原话和明信片，包括照片。你可以随时撤回，但无法收回他人已下载的副本。</p>
+    <label class="check"><input type="checkbox" required id="ack"><span>我了解以上范围，同意将这枚胶囊公开至时光墙。</span></label>
+    <button id="approve" class="primary" disabled>确认公开</button><button type="button" data-close>暂不公开</button>
+  </form></dialog>
+  <dialog id="ritual"><div class="stack"><div id="arrival"></div><h2>久等了，未来的我。</h2><p>再读一遍当年的愿望吧。无论走到了哪一步，谢谢你走到今天。</p><button class="primary" data-close>拆开十年前的信</button></div></dialog>
+</main>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

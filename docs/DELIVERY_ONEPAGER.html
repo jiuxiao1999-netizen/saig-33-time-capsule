@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Mark 印时间胶囊 · SAIG #33 交付说明</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;padding:16mm 17mm 12mm;background:#faf7f2;color:#261e18;font:10.8pt/1.68 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between}
+header,footer{border-bottom:1px solid #bba990;padding-bottom:4mm;font:11pt Georgia,"Songti SC",serif;letter-spacing:.04em}
+header b{font-size:16pt}
+em{font-style:normal;color:#a23e24;border:2px solid;padding:1mm;display:inline-block;transform:rotate(-7deg);border-radius:2mm}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,"Songti SC","SimSun",serif}
+h1{font-size:25pt;line-height:1.35;margin-bottom:2mm}
+.line{margin:9mm 0}
+.stamp{width:30mm;height:30mm;display:grid;place-content:center;border:1.4mm double;border-radius:50%;text-align:center;transform:rotate(12deg);color:#a23e24;font:10pt/1.4 Georgia,"Songti SC",serif;outline:.35mm dashed;outline-offset:1mm}
+h2{font-size:15pt;margin:6mm 0 2mm}
+ol{padding:0;list-style:none}
+li{padding:2.7mm 0;border-bottom:1px dashed #c6baae;display:grid;grid-template-columns:36mm 1fr}
+li b,strong{color:#a23e24}
+aside{margin-top:7mm;padding:4mm 6mm 5mm;background:#f3e6da;border-left:1mm solid #c4573a}
+aside h2{margin-top:0}
+code{font:10pt monospace}
+footer{border-top:1px solid #bba990;border-bottom:none;padding-top:4mm;margin-top:8mm}
+</style>
+</head>
+<body>
+<header><b><em>印</em> Mark 时间胶囊</b><span>SAIG #33　/　T06　/　v1.0.0</span></header>
+<div class="line"><div><h1>写给十年后的自己</h1><p>用三分钟，留下一封自己认得出的信。<br>把它装进明信片，再写入一张 NFC 卡。</p></div><div class="stamp">Mark<br>十年邮局<br>2026 → 2036</div></div>
+<h2>从第一句到第一张卡</h2>
+<ol>
+<li><b>01　漫谈</b><span>从今天想说的事聊起。满两轮可点「帮我整理成信」，默认生成温暖书信。第四轮只做提醒，最多可聊十二轮。</span></li>
+<li><b>02　核对</b><span>点一句整理稿，找回对应原话。试试三种语气，亲自修改标题、正文和落款。忠实度只衡量生成稿的字词重合。</span></li>
+<li><b>03　封存</b><span>选一款画面或上传照片，设 4–32 位口令。勾选确认后生成 1200 × 1600 高清明信片，保存卡片地址和口令。</span></li>
+<li><b>04　启封</b><span>二维码与模拟碰卡打开卡片地址；写卡与 .ndef 文件另含编号及启封日期，不含口令或管理令牌。本人可提前阅读。</span></li>
+</ol>
+<aside>
+<h2>谁能读到这封信？</h2>
+<p>会话与草稿存于服务端，确认前不建正式胶囊。封存后默认仅本人可见。无凭证访问私密详情、配图或写卡文件会收到 <strong>403</strong>。含令牌的链接等同管理权限，请勿转发。</p>
+<p>公开需本人解锁并再次勾选同意。撤回后从墙上移除，已下载的副本无法收回。墙上另有三封标明来源的虚拟示范信。</p>
+</aside>
+<h2>本地启动与交付检查</h2>
+<p>按 README 安装依赖后执行 <code>OFFLINE_ONLY=1 sh scripts/start.sh</code>，浏览器打开 <code>http://127.0.0.1:8734</code>。手机实写需可访问的 HTTPS 地址和兼容设备。</p>
+<p>本地引擎可断网演示。可选 DeepSeek-V4.1-Flash-1214，页面标明实际引擎。检查流程见 <code>docs/DEMO_SCRIPT_5MIN.md</code>，复验命令见 README。</p>
+<footer><span>静态多页前端　/　FastAPI　/　SQLite</span><span>1　/　1</span></footer>
+</body>
+</html>

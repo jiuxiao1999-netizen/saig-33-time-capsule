@@ -1,4 +1,4 @@
-import { $, el, button, api, report, icon, notify, poster } from './api.js'
+import { $, el, button, api, report, icon, notify, poster, rememberCapsule } from './api.js'
 import { workspace } from './nfc.js'
 
 // A paper-cut lakeside, drawn locally in layers.
@@ -252,6 +252,7 @@ $('#seal').onsubmit=async e=>{
   } catch(e) {notify(e.message);return}
   finally {busy=false;$('#custom').inert=false}
   clearInterval(clock)
+  rememberCapsule(d)
   $('#pass').value=''
   discard()
   const dest='capsule.html?id='+encodeURIComponent(d.capsule_id)

@@ -107,6 +107,13 @@ article summary {font-size:17px; line-height:30px}
 #wall {gap:28px}
 #wall a {align-items:flex-start; padding:16px 16px 24px; gap:12px}
 #wall a:hover {border-color:var(--accent)}
+.lookup {gap:12px; padding:16px 18px}
+.lookup input {margin:0; flex:1}
+.lookup button {flex:none; white-space:nowrap}
+.my-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.my-card h2 {font-size:22px}
+.my-card .row a.primary {flex:1; justify-content:center}
+.empty-box {grid-column:1 / -1; align-items:flex-start}
 @keyframes unfold {from {opacity:0; transform:translateY(14px) rotate(-1deg)}}
 @media(prefers-reduced-motion:no-preference) {
   #done,.reveal,#ritual[open],.bubble,.mine {animation:unfold .48s both}
@@ -121,12 +128,13 @@ article summary {font-size:17px; line-height:30px}
 }
 @media(max-width:760px) {
   main,nav {width:calc(100% - 32px)}
-  nav {flex-wrap:wrap; gap:0 14px; min-height:64px; padding:8px 0 6px; font-size:14px}
-  .brand {margin-right:auto; font-size:19px; gap:5px}
+  nav {flex-wrap:wrap; gap:0 10px; min-height:64px; padding:8px 0 6px; font-size:14px}
+  .brand {margin-right:auto; font-size:18px; gap:5px}
   .brand span {display:none}
   #engine {order:5; border:none; margin:0; padding:0; font-size:11px; flex-basis:100%}
   main {padding-top:22px}
-  .pair,#wall {grid-template-columns:100%}
+  .pair,#wall,.my-grid {grid-template-columns:100%}
+  .lookup {flex-direction:column; align-items:stretch}
   h1 {font-size:30px}
   .intro p,.route,.eyebrow {display:none}
   .intro h1 {font-size:27px; margin-bottom:14px}

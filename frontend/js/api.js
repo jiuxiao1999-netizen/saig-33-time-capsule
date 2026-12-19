@@ -22,8 +22,10 @@ const paths = {
 }
 export const icon = key => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[key]}"/></svg>`
 const gallery = location.pathname.endsWith('gallery.html')
+const mine = location.pathname.endsWith('mine.html')
 $('header').innerHTML = `<nav><a href="./" class="brand"><b>印</b>Mark <span>时间胶囊</span></a>
-  <a href="./" ${!gallery && !location.pathname.endsWith('capsule.html')?'aria-current="page"':''}>创作台</a>
+  <a href="./" ${!gallery && !mine && !location.pathname.endsWith('capsule.html')?'aria-current="page"':''}>创作台</a>
+  <a href="mine.html" ${mine?'aria-current="page"':''}>我的胶囊</a>
   <a href="gallery.html" ${gallery?'aria-current="page"':''}>公开时光墙</a>
   <small id="engine">正在连接</small><button id="mode" class="round"></button></nav>`
 const mode = $('#mode')
@@ -89,3 +91,35 @@ export function download(url, file) {
   a.click()
 }
 export const visibilityLabel = d => d.is_demo?'系统虚拟示范':d.visibility==='private'?'仅本人可见':'本人已授权公开'
+export const themeNames = {sunset:'江城晚霞',starlight:'暗夜星轨',film:'胶片时光',ginkgo:'银杏秋笺',celadon:'晨雾青瓷',gold:'烫金纪念'}
+const MY_KEY = 'mark_my_capsules_v1'
+export function readMyCapsules() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(MY_KEY) || '[]')
+    return Array.isArray(raw) ? raw.filter(x => x && typeof x.id === 'string') : []
+  } catch { return [] }
+}
+export function rememberCapsule(d) {
+  if (!d || !d.capsule_id || d.is_demo) return
+  // Only store non-secret local index metadata (never store passcode, access_token, or letter body)
+  const item = {
+    id: d.capsule_id,
+    title: d.title || '未命名时间胶囊',
+    mood_theme: d.mood_theme || 'sunset',
+    created_at: d.created_at || new Date().toISOString(),
+    unlock_date: d.unlock_date || '',
+    visibility: d.visibility || 'private'
+  }
+  try {
+    const list = [item, ...readMyCapsules().filter(x => x.id !== item.id)].slice(0, 30)
+    localStorage.setItem(MY_KEY, JSON.stringify(list))
+  } catch {}
+}
+export function forgetCapsule(id) {
+  try {
+    localStorage.setItem(MY_KEY, JSON.stringify(readMyCapsules().filter(x => x.id !== id)))
+  } catch {}
+}
+export function clearMyCapsules() {
+  try { localStorage.removeItem(MY_KEY) } catch {}
+}

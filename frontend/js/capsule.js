@@ -1,4 +1,4 @@
-import {$, api, el, button, resource, icon, poster, download, notify, visibilityLabel} from './api.js'
+import {$, api, el, button, resource, icon, poster, download, notify, visibilityLabel, rememberCapsule} from './api.js'
 import {workspace} from './nfc.js'
 
 const id=new URLSearchParams(location.search).get('id')
@@ -32,6 +32,7 @@ async function unlock(input) {
   const result=await api(path+'/unlock',input)
   if (result.unlocked!==true || !result.access_token) throw Error('403 仅本人可见')
   token=result.access_token
+  rememberCapsule(result.capsule)
   render(result.capsule)
 }
 function control(data) {
@@ -69,6 +70,7 @@ async function visibility(publish,trigger) {
     modal.close()
     try {
       const data=await api(path,null,token)
+      rememberCapsule(data)
       $('#change').parentElement.replaceWith(control(data))
       $('#state').textContent=visibilityLabel(data)
       notify(publish?'已公开至时光墙':'已撤回，仅本人可见')

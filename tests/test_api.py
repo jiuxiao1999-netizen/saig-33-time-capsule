@@ -42,7 +42,7 @@ def form(**changes):
 
 def test_startup_and_pages(client):
     data = client.get(API + "/health").json()
-    assert data["status"] == "ok" and data["db_ready"] and data["version"] == "1.0.0"
+    assert data["status"] == "ok" and data["db_ready"] and data["version"] == "1.0.1"
     assert data["capsule_count_public"] == 3 and not data["llm_configured"]
     for path in ["index.html", "gallery.html", "capsule.html", "css/app.css", "js/app.js"]:
         assert client.get("/" + path).text == path

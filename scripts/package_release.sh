@@ -8,14 +8,14 @@ import io, os, re, zipfile
 
 root = Path.cwd()
 out = Path("deliverables")
-archive = out / "SAIG_33_MarkIn_TimeCapsule_v1.0.0.zip"
+archive = out / "SAIG_33_MarkIn_TimeCapsule_v1.0.1.zip"
 files = [Path(name) for name in ("README.md", "CHANGELOG.md", "requirements.txt",
     "docs/DEMO_SCRIPT_5MIN.md", "docs/DELIVERY_ONEPAGER.html",
     "scripts/start.sh", "scripts/build_pdf.mjs", "scripts/e2e_verify.mjs", "scripts/package_release.sh")]
 for folder, names in {
     "backend": "__init__.py config.py db.py llm_client.py redline.py poster.py nfc.py qr_svg.py main.py seed_demo.py",
     "tests": "test_api.py test_redlines.py test_nfc_poster.py",
-    "frontend": "index.html capsule.html gallery.html css/app.css css/tokens.css js/api.js js/app.js js/capsule.js js/gallery.js js/nfc.js js/theme.js"
+    "frontend": "index.html capsule.html gallery.html mine.html css/app.css css/tokens.css js/api.js js/app.js js/capsule.js js/gallery.js js/mine.js js/nfc.js js/theme.js"
 }.items():
     files.extend(Path(folder) / name for name in names.split())
 if out.is_symlink() or archive.is_symlink():

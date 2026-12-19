@@ -99,7 +99,7 @@ def elapsed(row):
 def health():
     with db.connect() as conn:
         count = conn.execute("SELECT count(*) FROM capsules WHERE " + db.PUBLIC).fetchone()[0]
-    return dict(status="ok", version="1.0.0", llm_configured=llm_client.configured(),
+    return dict(status="ok", version="1.0.1", llm_configured=llm_client.configured(),
                 llm_model=llm_client.model(), llm_display_name="DeepSeek-V4.1-Flash-1214",
                 db_ready=True, capsule_count_public=count)
 
@@ -332,7 +332,7 @@ def create_app():
             return FileResponse(frontend / "index.html")
 
         @app.get("/{page}.html")
-        def html(page: Literal["index", "capsule", "gallery"]):
+        def html(page: Literal["index", "capsule", "gallery", "mine"]):
             return FileResponse(frontend / f"{page}.html")
 
         for directory in ("css", "js"):
